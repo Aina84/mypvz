@@ -1,4 +1,15 @@
-lib
-.vscode
-/*.o
-game.exe
+# IDEs
+.vscode/
+
+# Build artifacts
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+mypvz
+
+# Object files
+**/*.o
+
+# Legacy
+mypvz

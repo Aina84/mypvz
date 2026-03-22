@@ -4,22 +4,31 @@ This is a simple Tower Defense game developed using the SFML (Simple and Fast Mu
 
 ## How to Compile
 
-To compile the project, navigate to the root directory of the project in your terminal and run the `compile.bat` script:
+To compile the project, use CMake:
 
 ```bash
-.\compile.bat
+cmake .
+cmake --build .
 ```
 
-This script uses `g++` to compile the source files (`main.cpp`, `src/Enemy/enemy.cpp`, `src/Tower/tower.cpp`, `src/Game/game.cpp`) and links them with the necessary SFML libraries to create an executable.
+This will generate an executable named `mypvz`.
 
 ## How to Run
 
-After successful compilation, an executable file named `game.exe` will be generated in the root directory. You can run the game by executing this file from your terminal:
+After successful compilation, you can run the game from the project root directory:
 
 ```bash
-.\game.exe
+./mypvz
 ```
+
+Make sure you are in the project root directory when running the game so it can find the `assets/` folder.
 
 ## Dependencies
 
-The project relies on the SFML library. The necessary SFML dynamic link libraries (`.dll` files) and static libraries (`.a` files) are included in the `lib/bin` and `lib/lib` directories respectively. The header files are expected to be found in `lib/include`.
+The project relies on the SFML library. You'll need to have the SFML development files installed on your system.
+
+On Linux (e.g., Ubuntu/Debian), you can install them using:
+
+```bash
+sudo apt-get install libsfml-dev
+```
