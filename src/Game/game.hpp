@@ -10,15 +10,15 @@ class Game {
         sf::RenderWindow Window;
         Tower m_tower;
         Enemy en;
-        Tower tower;
         std::vector<Tower> towers;
         std::vector<Enemy> enemies;
+        std::vector<Tower> active_towers;
+        std::vector<Enemy> active_enemies;
         void update(float deltatime);
         void render();
     public : 
         Game();
         void spawn_tower();
-        void spawn_enemies();
         void run();
 };
 

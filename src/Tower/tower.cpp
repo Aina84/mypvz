@@ -22,15 +22,12 @@ void Projectile::Draw(sf::RenderWindow& window) {
 }
 
 // Tower Implementation
-Tower::Tower() : m_texture("assets/tower.png"), m_sprite(m_texture) {
+Tower::Tower(float x, float y) : m_texture("assets/tower.png"), m_sprite(m_texture) {
     if (!m_texture.loadFromFile("assets/tower.png")) {
         std::cout << "Failed to load texture" << std::endl;
     }
-    setupSprite();
-}
-
-void Tower::setupSprite() {
-    m_sprite.setPosition(sf::Vector2f(0, 100.f));
+    sf::Vector2f Position(x, y);
+    m_sprite.setPosition(Position);
 }
 
 void Tower::setPosition(sf::Vector2f position) {
@@ -45,7 +42,7 @@ void Tower::fire(){
 }
 
 void Tower::update(float n) {
-    m_sprite.move(sf::Vector2f(n * 10, 0));
+    m_sprite.move(sf::Vector2f(n * 5, 0));
     for(auto& i : proj){
         if(int(n)%5==0){
             i.update(n);

@@ -16,14 +16,13 @@ class Projectile {
 };
 
 class Tower {
-    public :
+    private :
         sf::Texture m_texture;
         sf::Sprite m_sprite;
         std::vector<Projectile> proj;
     public :
-        Tower();
+        Tower(float x, float y);
         Projectile P;
-        void setupSprite();
         void setPosition(sf::Vector2f position);
         void fire();
         void update(float n);
