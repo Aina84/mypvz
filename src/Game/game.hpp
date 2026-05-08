@@ -14,8 +14,12 @@ class Game {
         std::vector<Enemy> enemies;
         std::vector<Tower> active_towers;
         std::vector<Enemy> active_enemies;
+
+    private:
+        void handle_events();
         void update(float deltatime);
         void render();
+
     public : 
         Game();
         void spawn_tower();

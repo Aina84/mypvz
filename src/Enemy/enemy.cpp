@@ -3,10 +3,14 @@
 #include <iostream>
 #include <random>
 
-Enemy::Enemy() : Texture("assets/enemy.png"), Sprite(Texture) {
+Enemy::Enemy() 
+: Texture()
+, Sprite() {
     if (!Texture.loadFromFile("assets/enemy.png")) {
         std::cout << "Failed to load texture" << std::endl;
     }
+
+    Sprite.setTexture(Texture);
     set_to_rand_pos();
 }
 
