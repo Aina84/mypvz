@@ -23,10 +23,12 @@ void Projectile::Draw(sf::RenderWindow& window) {
 
 // Tower Implementation
 Tower::Tower(float x, float y) 
-: m_texture (), m_sprite(m_texture) {
+: m_texture (), m_sprite() {
     if (!m_texture.loadFromFile("assets/tower.png")) {
         std::cout << "Failed to load texture" << std::endl;
     }
+
+    m_sprite.setTexture(m_texture);
     sf::Vector2f Position(x, y);
     m_sprite.setPosition(Position);
 }

@@ -1,6 +1,7 @@
 #include "game.hpp"
 #include "SFML/Graphics.hpp"
 #include <SFML/Window/Event.hpp>
+#include <iostream>
 #include <random>
 #include <optional>
 
@@ -44,8 +45,7 @@ void Game::update(float deltatime)
     // }
 }
 
-void Game::render()
-{
+void Game::render() {
     sf::Clock clock;
     sf::Time interval = sf::seconds(10.f);
     Window.clear();
@@ -70,11 +70,14 @@ void Game::render()
 void Game::run()
 {
     sf::Clock clock;
+
     while (Window.isOpen()) {
         handle_events();        
 
         spawn_tower();
         update(clock.restart().asSeconds());
+
+        std::cout << enemies.size() << std::endl;
         render();
     }
 }

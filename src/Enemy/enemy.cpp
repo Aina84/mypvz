@@ -5,10 +5,12 @@
 
 Enemy::Enemy() 
 : Texture()
-, Sprite(Texture) {
+, Sprite() {
     if (!Texture.loadFromFile("assets/enemy.png")) {
         std::cout << "Failed to load texture" << std::endl;
     }
+
+    Sprite.setTexture(Texture);
     set_to_rand_pos();
 }
 
