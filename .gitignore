@@ -9,6 +9,7 @@ Makefile
 mypvz
 
 # Object files
+build/
 **/*.o
 
 # Legacy

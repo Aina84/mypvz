@@ -7,7 +7,8 @@ This is a simple Tower Defense game developed using the SFML (Simple and Fast Mu
 To compile the project, use CMake:
 
 ```bash
-cmake .
+cd build/
+cmake ..
 cmake --build .
 ```
 
