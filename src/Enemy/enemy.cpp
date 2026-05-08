@@ -3,7 +3,9 @@
 #include <iostream>
 #include <random>
 
-Enemy::Enemy() : Texture("assets/enemy.png"), Sprite(Texture) {
+Enemy::Enemy() 
+: Texture()
+, Sprite(Texture) {
     if (!Texture.loadFromFile("assets/enemy.png")) {
         std::cout << "Failed to load texture" << std::endl;
     }

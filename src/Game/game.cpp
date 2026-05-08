@@ -1,6 +1,8 @@
 #include "game.hpp"
 #include "SFML/Graphics.hpp"
+#include <SFML/Window/Event.hpp>
 #include <random>
+#include <optional>
 
 
 Game::Game() 
@@ -69,14 +71,17 @@ void Game::run()
 {
     sf::Clock clock;
     while (Window.isOpen()) {
-        while (const std::optional event = Window.pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-                Window.close();
-        }
+        handle_events();        
 
         spawn_tower();
         update(clock.restart().asSeconds());
         render();
+    }
+}
+
+void Game::handle_events() {
+    sf::Event event;
+    while (Window.pollEvent(event)) {
+        if (event.type == sf::Event::Closed) Window.close();
     }
 }
